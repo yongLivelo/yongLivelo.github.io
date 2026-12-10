@@ -89,7 +89,6 @@ a:hover { color: var(--blue5); }
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 2px; }
 [tabindex="-1"]:focus { outline: none; }
 
-kbd { font: inherit; }
 strong { color: var(--fg); font-weight: 700; }
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -164,16 +163,8 @@ main { padding: 0 1rem calc(var(--sl-h) + var(--tm-h) + 1rem); }
 }
 .keys a:hover { color: var(--cyan); background: var(--cursorline); }
 .keys .ic { color: var(--blue1); }
-.keys kbd { margin-left: auto; color: var(--orange); }
 .startup { margin: 0.5rem 0 0; color: var(--blue1); }
 .startup .ic { margin-right: 1ch; color: var(--yellow); }
-.hint { margin: 0; color: var(--muted); font-size: 0.8125rem; }
-.hint kbd { color: var(--fg-dark); }
-.hint label { white-space: nowrap; cursor: pointer; }
-.hint input { margin: 0 0.5ch 0 0; vertical-align: -0.15em; accent-color: var(--blue); cursor: pointer; }
-@media (hover: none) and (pointer: coarse) {
-  .hint { display: none; } /* no keyboard to use the shortcuts with */
-}
 
 /* ── panes: one nvim window per section ────────────────────────────── */
 .pane {

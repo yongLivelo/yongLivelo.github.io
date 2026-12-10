@@ -1,4 +1,4 @@
-// lualine state, tmux window tracking and vim-style keys. No dependencies.
+// lualine state and tmux window tracking. No dependencies.
 const root = document.documentElement;
 const body = document.body;
 const sections = [...document.querySelectorAll('main > section')];
@@ -7,7 +7,6 @@ const fileEl = document.getElementById('sl-file');
 const progEl = document.getElementById('sl-prog');
 const modeEl = document.getElementById('sl-mode');
 const clockEl = document.getElementById('sl-clock');
-const keysBox = document.getElementById('keys');
 
 // The LazyVim dashboard footer reports startup time, so this one does too
 document.getElementById('startup-ms').textContent = ` in ${performance.now().toFixed(2)}ms`;
@@ -64,39 +63,3 @@ const tick = () => {
 };
 tick();
 setInterval(tick, 10_000);
-
-// Single-key shortcuts must be possible to turn off (WCAG 2.1.4); remember the choice
-try { keysBox.checked = localStorage.getItem('keys') !== 'off'; } catch {}
-keysBox.addEventListener('change', () => {
-  try { localStorage.setItem('keys', keysBox.checked ? 'on' : 'off'); } catch {}
-});
-
-const letters = { a: 'about', e: 'experience', p: 'projects', s: 'skills', h: 'honors', c: 'contact' };
-// Whole pixels, so j then k lands exactly where it started
-const step = Math.round(3 * (parseFloat(getComputedStyle(body).lineHeight) || 24));
-let lastG = 0;
-
-addEventListener('keydown', (e) => {
-  const k = e.key;
-  if (!keysBox.checked || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
-  if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
-  if (e.repeat && k !== 'j' && k !== 'k') return;
-
-  let target = null;
-  if (/^[1-9]$/.test(k) && sections[k - 1]) target = sections[k - 1];
-  else if (letters[k]) target = document.getElementById(letters[k]);
-  else if (k === 'j' || k === 'k') scrollBy({ top: k === 'j' ? step : -step, behavior: 'instant' });
-  else if (k === 'G') scrollTo({ top: root.scrollHeight });
-  else if (k === 'g') {
-    if (e.timeStamp - lastG < 500) {
-      scrollTo({ top: 0 });
-      lastG = 0;
-    } else lastG = e.timeStamp;
-  } else return;
-
-  e.preventDefault();
-  if (target) {
-    target.scrollIntoView();
-    target.focus({ preventScroll: true });
-  }
-});
