@@ -1,0 +1,417 @@
+/* JetBrains Mono 2.304 (SIL OFL 1.1, see fonts/OFL.txt). Self-hosted because the
+   Google Fonts build drops glyphs used here (● ░ ≡ ↗). */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Tokyo Night "night", the same values as tokyonight.nvim and tokyo-night-tmux */
+:root {
+  --bg: #1a1b26;
+  --bg-dark: #16161e;
+  --bg-hl: #292e42;
+  --cursorline: #222436; /* moon bg: keeps --muted text above 4.5:1 on hover */
+  --visual: #283457;
+  --black: #15161e;
+  --bblack: #2a2f41;
+  --border: #3b4261;
+  --gutter: #3b4261;
+  --fg: #c0caf5;
+  --fg-dark: #a9b1d6;
+  --muted: #828bb8; /* stands in for comment #565f89, which fails WCAG AA (2.8:1) */
+  --blue: #7aa2f7;
+  --blue1: #2ac3de;
+  --blue5: #89ddff;
+  --cyan: #7dcfff;
+  --green: #9ece6a;
+  --green1: #73daca;
+  --magenta: #bb9af7;
+  --purple: #9d7cd8;
+  --orange: #ff9e64;
+  --yellow: #e0af68;
+
+  --mode: var(--blue);
+  --sl-h: 1.75rem;
+  --tm-h: 1.75rem;
+  --gut: 4.5ch;
+  color-scheme: dark;
+}
+
+[data-mode="visual"] { --mode: var(--magenta); }
+[data-mode="terminal"] { --mode: var(--green1); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  scroll-padding-top: 1.5rem;
+  scroll-padding-bottom: calc(var(--sl-h) + var(--tm-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 0.9375rem/1.7 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: break-word;
+}
+
+::selection { background: var(--visual); }
+
+a {
+  color: var(--cyan);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--blue5); }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+kbd { font: inherit; }
+strong { color: var(--fg); font-weight: 700; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ic {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+main { padding: 0 1rem calc(var(--sl-h) + var(--tm-h) + 1rem); }
+
+/* ── 1:home, the snacks.nvim dashboard ─────────────────────────────── */
+.dash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: calc(100vh - var(--tm-h));
+  min-height: calc(100svh - var(--tm-h));
+  padding: 2.5rem 0;
+  text-align: center;
+  background: radial-gradient(60% 45% at 50% 30%, rgb(122 162 247 / 0.07), transparent 70%);
+}
+/* SVG, not text: browsers leave hairline seams between █ glyphs, terminals don't */
+.logo {
+  width: min(100%, 31rem);
+  height: auto;
+  margin-bottom: 0.5rem;
+  color: var(--blue);
+  filter: drop-shadow(0 0 0.75rem rgb(122 162 247 / 0.35));
+}
+.dash h1 { margin: 0; font-size: 1.25rem; line-height: 1.4; }
+.tagline { margin: 0; color: var(--fg-dark); }
+.nw { white-space: nowrap; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; margin: 0; }
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75ch;
+  padding: 0.375rem 0.5rem;
+  text-decoration: none;
+}
+.links a:hover { text-decoration: underline; }
+.keys { display: grid; gap: 0.125rem; width: min(100%, 34ch); margin-top: 0.5rem; }
+.keys a {
+  display: flex;
+  align-items: center;
+  gap: 1.5ch;
+  padding: 0.5rem 1ch;
+  border-radius: 6px;
+  color: var(--cyan);
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.keys a:hover { color: var(--cyan); background: var(--cursorline); }
+.keys .ic { color: var(--blue1); }
+.keys kbd { margin-left: auto; color: var(--orange); }
+.startup { margin: 0.5rem 0 0; color: var(--blue1); }
+.startup .ic { margin-right: 1ch; color: var(--yellow); }
+.hint { margin: 0; color: var(--muted); font-size: 0.8125rem; }
+.hint kbd { color: var(--fg-dark); }
+.hint label { white-space: nowrap; cursor: pointer; }
+.hint input { margin: 0 0.5ch 0 0; vertical-align: -0.15em; accent-color: var(--blue); cursor: pointer; }
+@media (hover: none) and (pointer: coarse) {
+  .hint { display: none; } /* no keyboard to use the shortcuts with */
+}
+
+/* ── panes: one nvim window per section ────────────────────────────── */
+.pane {
+  position: relative;
+  max-width: 60rem;
+  margin: 3.5rem auto 0;
+  padding: 1.5rem 1.25rem 1.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pane.active { border-color: var(--blue); box-shadow: 0 0 1.5rem rgb(122 162 247 / 0.08); }
+.pane-title {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  margin: 0;
+  padding: 0 0.75ch;
+  transform: translateY(-50%);
+  background: var(--bg);
+  color: var(--fg-dark);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  transition: color 0.2s;
+}
+.pane.active .pane-title { color: var(--blue); }
+
+/* Every .l is one buffer line: number in the gutter, cursorline on hover */
+.buf { counter-reset: ln; isolation: isolate; }
+.l {
+  position: relative;
+  min-height: 1.7em;
+  min-height: 1lh;
+  margin: 0;
+  padding-left: var(--gut);
+  font: inherit;
+  counter-increment: ln;
+}
+.l::before {
+  content: counter(ln);
+  content: counter(ln) / "";
+  position: absolute;
+  left: 0;
+  width: calc(var(--gut) - 1.5ch);
+  color: var(--gutter);
+  font-style: normal;
+  font-weight: 400;
+  text-align: right;
+}
+.l::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 calc(var(--gut) - 0.75ch);
+  z-index: -1;
+  border-radius: 3px;
+  background: var(--line-bg, transparent);
+}
+@media (hover: hover) {
+  .l:not(.hd):hover { --line-bg: var(--cursorline); }
+  .l:hover::before { color: var(--orange); font-weight: 700; }
+}
+
+/* render-markdown.nvim headings: tinted band, rainbow colors */
+.hd { color: var(--hc); font-weight: 700; --line-bg: color-mix(in srgb, var(--hc) 12%, var(--bg)); }
+.h1 { --hc: var(--blue); padding-left: calc(var(--gut) + 2ch); text-indent: -2ch; }
+.h2 { --hc: var(--yellow); padding-left: calc(var(--gut) + 3ch); text-indent: -3ch; }
+.hd .at { color: var(--fg-dark); font-weight: 400; }
+.mk { color: var(--orange); font-weight: 700; }
+.hd .mk { color: inherit; }
+.list { margin: 0; padding: 0; list-style: none; }
+.li { padding-left: calc(var(--gut) + 2ch); text-indent: -2ch; }
+.sub { padding-left: calc(var(--gut) + 2ch); color: var(--fg-dark); }
+
+/* projects.md: repo cards with the name on the border, like nvim floats */
+.repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1.75rem 1rem;
+  margin: 0.75rem 0 0.25rem;
+  padding: 0 0 0 var(--gut);
+  list-style: none;
+}
+.repo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1.25rem 1rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--fg-dark);
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.repo:hover { color: var(--fg-dark); border-color: var(--blue); box-shadow: 0 0 1rem rgb(122 162 247 / 0.1); }
+.repo-name {
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0 0.75ch;
+  overflow: hidden;
+  transform: translateY(-50%);
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 700;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.repo:hover .repo-name { color: var(--blue); }
+.repo-desc { flex: 1; }
+.repo-meta { display: flex; justify-content: space-between; gap: 1ch; color: var(--muted); font-size: 0.8125rem; }
+.repo:hover .repo-meta > :last-child { color: var(--blue); }
+.lang::before { content: "● "; content: "● " / ""; color: var(--c); }
+
+/* skills.lua: tokyonight treesitter colors */
+.cm { color: var(--muted); font-style: italic; font-weight: 400; }
+.kw { color: var(--purple); font-style: italic; }
+.key { color: var(--green1); }
+.op, .dl { color: var(--blue5); }
+.pb { color: var(--fg-dark); }
+.s { color: var(--green); white-space: nowrap; }
+.in { padding-left: calc(var(--gut) + 2ch); }
+.tbl, .tbl li { display: inline; margin: 0; padding: 0; }
+
+/* contact: fish with the oh-my-posh prompt and fish's tokyonight colors.
+   Fills the screen so every pane above it can scroll to the top (keeps the window tracking right). */
+.term { min-height: calc(100vh - 2.5rem - var(--sl-h) - var(--tm-h)); min-height: calc(100svh - 2.5rem - var(--sl-h) - var(--tm-h)); }
+.tty { padding-left: 0.75rem; }
+.tty .cm { margin: 0 0 0.25rem; font-size: inherit; }
+.cmdline { margin: 0.75rem 0 0; }
+.ps > span { white-space: nowrap; } /* wrap between prompt segments, not inside one */
+.ps .ic { margin-right: 0.25ch; color: var(--fg-dark); }
+.s1 { color: var(--cyan); }
+.s2 { color: var(--blue); }
+.s3 { color: var(--magenta); }
+.path { color: var(--fg); }
+.cmd { color: var(--cyan); }
+.fop { color: var(--green); }
+.param { color: var(--purple); }
+.out { margin: 0; }
+.cursor {
+  display: inline-block;
+  width: 1ch;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  background: var(--fg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .term.active .cursor { animation: blink 1s steps(1) 5; } /* stops after 5s (WCAG 2.2.2) */
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ── lualine + tokyo-night-tmux bar, pinned to the bottom ──────────── */
+.bars {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+.lualine, .tmux { display: flex; white-space: nowrap; }
+.lualine {
+  height: var(--sl-h);
+  background: var(--bg-dark);
+  color: var(--fg-dark);
+  transition: transform 0.2s, opacity 0.2s, visibility 0.2s;
+}
+.on-home .lualine { visibility: hidden; opacity: 0; transform: translateY(100%); } /* like LazyVim, no statusline on the dashboard */
+.sl { position: relative; display: flex; align-items: center; gap: 0.75ch; padding: 0 1ch; }
+.sl.a { background: var(--mode); color: var(--black); font-weight: 700; }
+.sl.b, .sl.y { background: var(--bg-hl); color: var(--mode); } /* bg-hl, not fg_gutter: blue on #3b4261 is only 3.9:1 */
+.sl.b, .sl.c { padding-left: calc(1ch + var(--sl-h) / 2); }
+.sl.x { flex: 1; }
+.sl.y { padding-right: calc(1ch + var(--sl-h) / 2); }
+.sl.z { background: var(--mode); color: var(--black); }
+.sl.a::after, .sl.b::after, .sl.y::before, .sl.z::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  width: calc(var(--sl-h) / 2);
+  height: 100%;
+  background: inherit;
+}
+.sl.a::after, .sl.b::after { left: 100%; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.sl.y::before, .sl.z::before { right: 100%; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+
+.tmux { position: relative; height: var(--tm-h); background: var(--bg); color: var(--fg-dark); }
+.sess { display: flex; align-items: center; padding: 0 1.25ch; background: var(--blue); color: var(--bblack); font-weight: 700; }
+.tmux nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tmux nav::-webkit-scrollbar { display: none; }
+.tmux ol { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; }
+.win {
+  display: flex;
+  align-items: center;
+  gap: 0.75ch;
+  height: 100%;
+  padding: 0 1.25ch;
+  color: var(--fg-dark);
+  text-decoration: none;
+}
+.win:hover { color: var(--fg); }
+.win[aria-current] { background: var(--bblack); color: var(--fg-dark); font-weight: 700; }
+.win[aria-current] .ic { color: var(--green1); }
+.win:focus-visible { outline-offset: -2px; }
+.tr { display: flex; align-items: center; gap: 0.75ch; margin-left: auto; padding: 0 1.25ch; color: var(--fg); }
+.tr .shade { color: var(--blue); }
+.tr .br { margin-left: 1ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lualine { transition: none; }
+}
+
+@media (max-width: 75rem) {
+  .tr { display: none; }
+}
+@media (max-width: 48rem) {
+  :root { --tm-h: 2.5rem; --gut: 3.5ch; }
+  body { font-size: 0.875rem; }
+  .pane { margin-top: 3rem; padding: 1.25rem 0.75rem 1rem 0.25rem; }
+  .sl.b, .sl.z { display: none; }
+  .sl.y { padding-right: 1ch; }
+  .win:not([aria-current]) .ic { display: none; }
+  .win:not([aria-current]) .w {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 30rem) {
+  .sess { display: none; }
+}
